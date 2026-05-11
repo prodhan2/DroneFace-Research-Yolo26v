@@ -1,0 +1,31 @@
+# ============================================================
+#   AeriFace-YOLO26 — Combined Dataset Config
+#   Datasets:
+#     1. AreoFace-RU       (1601 images) — overhead drone faces
+#     2. Real_world_test_set (2135 images) — real world faces
+#     3. WIDER_Face        (32210 images) — large scale face dataset
+# ============================================================
+
+path: /home/cse/Music/Sujan Yolo Reseach/Learn/Drone_Face_Research/datasets/merged
+
+train: images/train
+val:   images/val
+test:  images/test
+
+nc: 1
+names:
+  - face
+
+# ── Dataset Summary ─────────────────────────────────────
+# Source             Split    Images   Labels
+# AreoFace-RU        train     1048     1048
+# AreoFace-RU        val        271      271
+# AreoFace-RU        test       282      282
+# Real_world         val        758      758   (val → train এ যাবে)
+# Real_world         test      1377        0   (test only)
+# WIDER_Face         train    25759    12880
+# WIDER_Face         val       6451     3226
+# ─────────────────────────────────────────────────────────
+# Total train: ~27565 images
+# Total val  : ~6993  images
+# Total test : ~1659  images

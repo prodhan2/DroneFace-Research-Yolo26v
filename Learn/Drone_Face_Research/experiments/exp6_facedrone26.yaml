@@ -1,0 +1,60 @@
+# ============================================================
+# Experiment 6: FaceDrone26 — Full Proposed Model ★
+# Components : P2 Head + CBAM + BiFPN + Wise-IoU + SR
+# Heads      : 4 (P2/P3/P4/P5)
+# Loss       : Wise-IoU
+# SR         : Real-ESRGAN 2x (SRGI pipeline at inference)
+# ============================================================
+
+nc: 1
+scales:
+  n: [0.50, 0.25, 1024]
+  s: [0.50, 0.50, 1024]
+  m: [0.50, 1.00, 512]
+  l: [1.00, 1.00, 512]
+  x: [1.00, 1.50, 512]
+
+backbone:
+  - [-1, 1, Conv,  [64, 3, 2]]           # 0  P1/2
+  - [-1, 1, Conv,  [128, 3, 2]]          # 1  P2/4  ← tiny face
+  - [-1, 3, C3k2,  [256, False, 0.25]]   # 2
+  - [-1, 1, Conv,  [256, 3, 2]]          # 3  P3/8
+  - [-1, 6, C3k2,  [512, False, 0.25]]   # 4
+  - [-1, 1, Conv,  [512, 3, 2]]          # 5  P4/16
+  - [-1, 6, C3k2,  [512, True]]          # 6
+  - [-1, 1, Conv,  [1024, 3, 2]]         # 7  P5/32
+  - [-1, 3, C3k2,  [1024, True]]         # 8
+  - [-1, 1, SPPF,  [1024, 5]]            # 9
+  - [-1, 3, C2PSA, [1024]]               # 10  YOLO26 attention
+  - [-1, 1, CBAM,  [1024]]               # 11  ★ CBAM
+
+head:
+  # Top-down
+  - [-1, 1, nn.Upsample, [None, 2, 'nearest']]   # 12
+  - [[-1, 6], 1, Concat, [1]]                    # 13
+  - [-1, 3, C3k2, [512, False]]                  # 14  P4_td
+
+  - [-1, 1, nn.Upsample, [None, 2, 'nearest']]   # 15
+  - [[-1, 4], 1, Concat, [1]]                    # 16
+  - [-1, 3, C3k2, [256, False]]                  # 17  P3_td
+
+  # ★ P2 tiny path
+  - [-1, 1, nn.Upsample, [None, 2, 'nearest']]   # 18
+  - [[-1, 2], 1, Concat, [1]]                    # 19
+  - [-1, 2, C3k2, [128, False]]                  # 20  P2_td
+
+  # ★ BiFPN bottom-up (3-way fusion)
+  - [-1, 1, Conv, [128, 3, 2]]                   # 21
+  - [[-1, 17, 4], 1, Concat, [1]]                # 22
+  - [-1, 3, C3k2, [256, False]]                  # 23  P3_out
+
+  - [-1, 1, Conv, [256, 3, 2]]                   # 24
+  - [[-1, 14, 6], 1, Concat, [1]]                # 25
+  - [-1, 3, C3k2, [512, False]]                  # 26  P4_out
+
+  - [-1, 1, Conv, [512, 3, 2]]                   # 27
+  - [[-1, 11], 1, Concat, [1]]                   # 28
+  - [-1, 3, C3k2, [1024, True]]                  # 29  P5_out
+
+  # ★ 4-scale detection: P2 / P3 / P4 / P5
+  - [[20, 23, 26, 29], 1, Detect, [nc]]          # 30  FaceDrone26

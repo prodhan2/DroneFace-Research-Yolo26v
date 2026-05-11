@@ -1,0 +1,13 @@
+# Drone Face Detection Dataset Config
+path: ./data
+train: images/train
+val: images/val
+test: images/test
+
+nc: 1  # number of classes
+names: ['face']
+
+# Dataset sources (download করুন):
+# 1. WIDER FACE: http://shuoyang1213.me/WIDERFACE/
+# 2. DroneFace: https://github.com/avaapm/dronefacedataset
+# 3. FDDB: http://vis-www.cs.umass.edu/fddb/

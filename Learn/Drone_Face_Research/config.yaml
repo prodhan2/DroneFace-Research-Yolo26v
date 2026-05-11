@@ -1,0 +1,177 @@
+# ============================================================
+#   🚁 DRONE FACE DETECTION — MASTER CONFIG
+#   শুধু এই ফাইল বদলান, বাকি সব auto হবে
+# ============================================================
+
+# -----------------------------------------------------------
+# 1. MODEL SETTINGS
+# -----------------------------------------------------------
+model:
+  name: "yolo26n"                        # yolo26n / yolo26s / yolo26m / yolo26l / yolo26x
+  weights: "yolo26n.pt"                  # pretrained weights (auto download)
+  custom_weights: ""                     # নিজের trained model: "models/best.pt" (খালি রাখলে pretrained use হবে)
+  task: "detect"                         # detect / segment / pose / classify
+
+# -----------------------------------------------------------
+# 2. DATASET SETTINGS
+# -----------------------------------------------------------
+dataset:
+  # ── কোন dataset use করবেন সেটা বেছে নিন ──────────────
+  #
+  #   "custom"   → নিজের data (নিচে custom_path দিন)
+  #   "wider"    → WIDER FACE (auto download)
+  #   "coco"     → COCO faces (auto download)
+  #   "roboflow" → Roboflow থেকে download (api_key দিন)
+  #   "yaml"     → সরাসরি yaml file path দিন
+  #
+  source: "custom"                       # ← শুধু এটা বদলান
+
+  # Custom dataset (source: "custom" হলে)
+  custom_path: "data"                    # আপনার data folder path
+  #   structure:
+  #     data/
+  #       images/train/  images/val/  images/test/
+  #       labels/train/  labels/val/  labels/test/
+
+  # Roboflow dataset (source: "roboflow" হলে)
+  roboflow:
+    api_key: ""                          # আপনার Roboflow API key
+    workspace: ""                        # workspace name
+    project: "drone-face-detection"      # project name
+    version: 1
+    format: "yolov8"
+
+  # Direct YAML (source: "yaml" হলে)
+  yaml_path: "datasets/wider_face.yaml"        # Phase 1: WIDER_Face only
+
+  # COCO / WIDER preset names (source: "coco" বা "wider" হলে)
+  # auto download হবে
+
+  # ── General settings ───────────────────────────────────
+  img_size: 640                          # 640 / 1280
+  augment_multiplier: 3                  # dataset কতগুণ বড় করবে
+  val_split: 0.15                        # validation split (custom এর জন্য)
+  test_split: 0.10                       # test split (custom এর জন্য)
+  classes:                               # class names
+    - face
+
+# -----------------------------------------------------------
+# 3. TRAINING SETTINGS
+# -----------------------------------------------------------
+train:
+  enabled: true                          # true / false
+  epochs: 100
+  batch: 16
+  device: 0                              # 0 = GPU, "cpu" = CPU
+  optimizer: "AdamW"                     # AdamW / SGD / Adam
+  lr0: 0.001
+  lrf: 0.01
+  patience: 20                           # early stopping
+  save_period: 10
+  project: "results"
+  name: "drone_face_run"
+  resume: false                          # আগের training থেকে continue করতে true
+  auto_resume: true                      # computer off হলে auto detect করে resume করবে
+  checkpoint_every: 5                    # প্রতি কত epoch এ checkpoint save হবে
+
+  # Loss weights
+  box: 7.5
+  cls: 0.5
+  dfl: 1.5
+
+  # Augmentation
+  mosaic: 1.0
+  mixup: 0.1
+  copy_paste: 0.1
+  degrees: 10.0
+  scale: 0.5
+  fliplr: 0.5
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+
+# -----------------------------------------------------------
+# 4. INFERENCE / DETECTION SETTINGS
+# -----------------------------------------------------------
+inference:
+  source: "data/images/test"             # image / video / folder / 0 (webcam)
+  conf: 0.30                             # confidence threshold
+  iou: 0.45                              # NMS IoU threshold
+  imgsz: 640
+  save: true
+  show: false
+  augment: true                          # TTA (Test Time Augmentation)
+  classes: null                          # null = সব class, [0] = শুধু face
+
+# -----------------------------------------------------------
+# 5. SUPER RESOLUTION SETTINGS
+# -----------------------------------------------------------
+super_resolution:
+  enabled: false                         # true করলে SR preprocessing চালু হবে
+  scale: 2                               # 2x / 4x upscale
+  tile: 400                              # বড় image এর জন্য tile size
+
+# -----------------------------------------------------------
+# 6. TRACKING SETTINGS
+# -----------------------------------------------------------
+tracking:
+  enabled: false                         # true করলে ByteTrack চালু হবে
+  tracker: "bytetrack.yaml"             # bytetrack.yaml / botsort.yaml
+  persist: true
+
+# -----------------------------------------------------------
+# 7. EVALUATION SETTINGS
+# -----------------------------------------------------------
+evaluation:
+  enabled: true
+  split: "test"                          # val / test
+  conf: 0.25
+  iou: 0.60
+  plots: true                            # confusion matrix, PR curve save করবে
+
+# -----------------------------------------------------------
+# 8. EXPORT SETTINGS
+# -----------------------------------------------------------
+export:
+  enabled: false                         # true করলে model export হবে
+  format: "onnx"                         # onnx / torchscript / tflite / coreml
+  dynamic: false
+  simplify: true
+
+# -----------------------------------------------------------
+# 9. PIPELINE — কোন কোন step চালাবেন
+# -----------------------------------------------------------
+pipeline:
+  dataset_augment: false                 # dataset augmentation
+  super_resolution: false                # SR preprocessing
+  train: true                            # model training
+  inference: true                        # detection run
+  tracking: false                        # face tracking
+  evaluate: true                         # evaluation + metrics
+  export: false                          # model export
+
+# -----------------------------------------------------------
+# 10. ABLATION STUDY SETTINGS
+# -----------------------------------------------------------
+ablation:
+  # Dataset — শুধু এটা বদলালেই সব experiment এ বদলে যাবে
+  dataset_yaml: "datasets/wider_face.yaml"   # Phase 1: WIDER_Face
+  # Fine-tune করতে:
+  # dataset_yaml: "datasets/aeriFace_combined.yaml"
+
+  pretrained: "yolo26n.pt"             # সব experiment এ same base weights
+
+  epochs: 100
+  imgsz: 640
+  batch: 16
+  device: 0
+  project: "results/ablation"
+
+  # কোন experiment গুলো চালাবেন (false করলে skip হবে)
+  run:
+    exp1_vanilla:     true
+    exp2_p2head:      true
+    exp3_cbam:        true
+    exp4_bifpn:       true
+    exp5_wiseiou:     true
+    exp6_facedrone26: true

@@ -1,0 +1,104 @@
+📁 Research Paper System Structure
+═══════════════════════════════════════════════════════════
+
+paper/                                  # Main folder (Learn এর বাইরে)
+│
+├── 📄 START_HERE.md                   ⭐ প্রথমে এটি পড়ুন!
+├── 📄 QUICKSTART.md                   🚀 দ্রুত শুরু করার guide
+├── 📄 USAGE_BANGLA.md                 📚 সম্পূর্ণ বাংলা documentation
+├── 📄 WORKFLOW.md                     🔄 Step-by-step workflow
+├── 📄 README.md                       📖 Technical details
+│
+├── 📝 main.tex                        ⭐ মূল paper file (এখানে লিখুন)
+├── 📚 references.bib                  📑 Bibliography (optional)
+│
+├── 🔧 compile.sh                      ⚡ PDF compilation script
+├── 🐍 generate_figures.py             📊 Figure generation script
+├── ⚙️  Makefile                       🎯 Easy commands (make, make view, etc.)
+├── 🚫 .gitignore                      �� Git ignore rules
+│
+├── 📁 figures/                        🖼️  সব figure এখানে রাখুন
+│   ├── README.md                      📝 Figure guidelines
+│   ├── training_curves.png            (generated)
+│   ├── performance_comparison.png     (generated)
+│   ├── confusion_matrix.png           (generated)
+│   ├── altitude_analysis.png          (generated)
+│   ├── ablation_study.png             (generated)
+│   └── inference_time.png             (generated)
+│
+└── 📁 sections/                       📑 Optional: আলাদা sections
+    └── introduction.tex               📄 Introduction section
+
+
+═══════════════════════════════════════════════════════════
+🎯 Quick Commands:
+═══════════════════════════════════════════════════════════
+
+make              → Generate figures + Compile PDF
+make figures      → শুধু figures generate করুন
+make compile      → শুধু PDF compile করুন
+make quick        → দ্রুত compile (single pass)
+make view         → PDF open করুন
+make clean        → Temporary files মুছুন
+make check        → Dependencies check করুন
+make help         → সব commands দেখুন
+
+
+═══════════════════════════════════════════════════════════
+📝 Workflow:
+═══════════════════════════════════════════════════════════
+
+1. Install dependencies:
+   sudo apt-get install texlive-full
+   pip install matplotlib numpy
+
+2. Generate figures:
+   python3 generate_figures.py
+
+3. Edit paper:
+   code main.tex (or nano main.tex)
+
+4. Compile to PDF:
+   make (or bash compile.sh)
+
+5. View PDF:
+   make view (or xdg-open main.pdf)
+
+
+═══════════════════════════════════════════════════════════
+📚 Documentation Priority:
+═══════════════════════════════════════════════════════════
+
+1. START_HERE.md      → Overview এবং quick start
+2. QUICKSTART.md      → Setup instructions
+3. USAGE_BANGLA.md    → Complete guide (বাংলায়)
+4. WORKFLOW.md        → Detailed workflow
+5. README.md          → Technical reference
+
+
+═══════════════════════════════════════════════════════════
+✨ Features:
+═══════════════════════════════════════════════════════════
+
+✅ IEEE Conference Template
+✅ Automatic Figure Generation
+✅ One-Command PDF Compilation
+✅ Makefile Support
+✅ Sample Content & Examples
+✅ Bibliography Support (BibTeX)
+✅ Multiple Sections Support
+✅ Complete Bangla Documentation
+✅ Git Ready (.gitignore included)
+✅ Professional Layout
+
+
+═══════════════════════════════════════════════════════════
+🎓 Ready to Start?
+═══════════════════════════════════════════════════════════
+
+cd "/home/cse/Music/Sujan Yolo Reseach/paper"
+make check
+make
+make view
+
+Happy Writing! 📝✨

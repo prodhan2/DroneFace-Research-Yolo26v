@@ -1,0 +1,162 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{subcaption}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{Drone-Based Face Detection and Recognition: A Deep Learning Approach\\
+{\footnotesize \textsuperscript{*}Research Paper}
+}
+
+\author{\IEEEauthorblockN{Your Name}
+\IEEEauthorblockA{\textit{Department of Computer Science} \\
+\textit{Your University}\\
+City, Country \\
+email@example.com}
+}
+
+\maketitle
+
+\begin{abstract}
+This paper presents a comprehensive study on drone-based face detection and recognition using deep learning techniques. We propose a novel approach combining YOLO-based detection with super-resolution enhancement and tracking algorithms to improve face recognition accuracy from aerial imagery. Our experimental results demonstrate significant improvements over baseline methods, achieving X\% accuracy on the AeriFace dataset.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Face Detection, Drone Vision, YOLO, Deep Learning, Super Resolution, Object Tracking
+\end{IEEEkeywords}
+
+\section{Introduction}
+Face detection and recognition from drone-captured imagery presents unique challenges due to varying altitudes, lighting conditions, and small face sizes. This research addresses these challenges through an integrated deep learning pipeline.
+
+\subsection{Motivation}
+The increasing use of drones in surveillance, search and rescue operations, and crowd monitoring necessitates robust face detection systems that can operate effectively from aerial perspectives.
+
+\subsection{Contributions}
+Our main contributions include:
+\begin{itemize}
+    \item A customized YOLO architecture optimized for small face detection
+    \item Integration of super-resolution techniques for enhanced recognition
+    \item Comprehensive evaluation on drone-captured datasets
+    \item Real-time tracking implementation for video sequences
+\end{itemize}
+
+\section{Related Work}
+\subsection{Face Detection Methods}
+Traditional face detection methods have evolved from Viola-Jones cascades to modern deep learning approaches. Recent works have focused on...
+
+\subsection{Drone-Based Computer Vision}
+Aerial imagery introduces specific challenges including...
+
+\section{Methodology}
+\subsection{Dataset Preparation}
+We utilize the AeriFace-RU dataset containing drone-captured images with varying altitudes and conditions. The dataset is split into training, validation, and test sets with proper augmentation techniques applied.
+
+% Example of adding a figure
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=0.48\textwidth]{figures/dataset_samples.png}}
+\caption{Sample images from AeriFace-RU dataset showing faces at different altitudes.}
+\label{fig:dataset}
+\end{figure}
+
+\subsection{Model Architecture}
+Our approach consists of three main components:
+
+\subsubsection{YOLO-based Detection}
+We employ YOLOv8/v11 architecture with custom modifications for small object detection. The network architecture includes...
+
+\subsubsection{Super-Resolution Enhancement}
+To improve recognition accuracy on low-resolution faces, we integrate a super-resolution module that...
+
+\subsubsection{Tracking Module}
+For video sequences, we implement tracking algorithms to maintain identity consistency across frames.
+
+\section{Experiments}
+\subsection{Experimental Setup}
+\textbf{Hardware:} All experiments were conducted on...
+
+\textbf{Software:} PyTorch, Ultralytics YOLO, OpenCV...
+
+\textbf{Hyperparameters:} Learning rate, batch size, epochs...
+
+\subsection{Evaluation Metrics}
+We evaluate our model using:
+\begin{itemize}
+    \item Precision, Recall, F1-Score
+    \item Mean Average Precision (mAP)
+    \item Inference Time
+\end{itemize}
+
+\subsection{Results}
+Table \ref{tab:results} shows the performance comparison of our method against baseline approaches.
+
+\begin{table}[htbp]
+\caption{Performance Comparison}
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Method} & \textbf{Precision} & \textbf{Recall} & \textbf{mAP@0.5} \\
+\hline
+Baseline YOLO & 0.XX & 0.XX & 0.XX \\
+Our Method & 0.XX & 0.XX & 0.XX \\
+\hline
+\end{tabular}
+\label{tab:results}
+\end{center}
+\end{table}
+
+% Example of multiple subfigures
+\begin{figure*}[htbp]
+\centering
+\begin{subfigure}{0.32\textwidth}
+    \includegraphics[width=\textwidth]{figures/detection_result1.png}
+    \caption{Detection at 10m altitude}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.32\textwidth}
+    \includegraphics[width=\textwidth]{figures/detection_result2.png}
+    \caption{Detection at 20m altitude}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.32\textwidth}
+    \includegraphics[width=\textwidth]{figures/detection_result3.png}
+    \caption{Detection at 30m altitude}
+\end{subfigure}
+\caption{Face detection results at different altitudes.}
+\label{fig:detection_results}
+\end{figure*}
+
+\subsection{Ablation Study}
+We conduct ablation studies to analyze the contribution of each component...
+
+\section{Discussion}
+Our results demonstrate that...
+
+\subsection{Limitations}
+Current limitations include...
+
+\subsection{Future Work}
+Future research directions include...
+
+\section{Conclusion}
+This paper presented a comprehensive approach to drone-based face detection and recognition. Our experimental results validate the effectiveness of combining YOLO detection with super-resolution enhancement and tracking algorithms.
+
+\section*{Acknowledgment}
+The authors would like to thank...
+
+\begin{thebibliography}{00}
+\bibitem{b1} Author, ``Title,'' Journal, vol. X, no. Y, pp. Z, Year.
+\bibitem{b2} Author, ``Title,'' Conference, Year.
+\bibitem{b3} Author, ``Title,'' Journal, Year.
+\end{thebibliography}
+
+\end{document}

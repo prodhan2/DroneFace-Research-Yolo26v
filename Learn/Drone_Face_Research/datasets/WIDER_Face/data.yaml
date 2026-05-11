@@ -1,0 +1,15 @@
+train: /home/cse/Desktop/Arif_30/dataset/WIDER_Face_DatasetFor_YOLOv12/train/images
+val: /home/cse/Desktop/Arif_30/dataset/WIDER_Face_DatasetFor_YOLOv12/val/images
+test: /home/cse/Desktop/Arif_30/dataset/WIDER_Face_DatasetFor_YOLOv12/test/images
+
+nc: 1
+names: ['face']
+
+roboflow:
+  workspace: ariful-islamdrone
+  project: drone-image-rv5up
+  version: 2
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/ariful-islamdrone/drone-image-rv5up/dataset/2
+  
+

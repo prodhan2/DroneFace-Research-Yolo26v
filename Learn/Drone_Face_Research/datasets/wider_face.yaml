@@ -1,0 +1,19 @@
+# ============================================================
+#   AeriFace-YOLO26 — Phase 1 Training Dataset
+#   Dataset: WIDER_Face only
+#   Purpose: Initial pretraining on large-scale face data
+# ============================================================
+
+path: /home/cse/Music/Sujan Yolo Reseach/Learn/Drone_Face_Research/datasets/WIDER_Face
+
+train: train/images
+val:   val/images
+test:  val/images     # test labels নেই তাই val দিয়ে test
+
+nc: 1
+names:
+  - face
+
+# Stats:
+#   train : 25,759 images | 12,880 labels
+#   val   :  6,451 images |  3,226 labels

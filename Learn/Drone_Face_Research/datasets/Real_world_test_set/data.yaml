@@ -1,0 +1,15 @@
+path: /home/cse/Documents/SUJAN_THESIS/all_datasets/Real_world_test_set
+
+train: ./train/images
+val: ./valid/images
+test: ./test/images
+
+nc: 1
+names: ['face']
+
+roboflow:
+  workspace: ariful-islam-ixuhy
+  project: my-first-project-wjeub
+  version: 3
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/ariful-islam-ixuhy/my-first-project-wjeub/dataset/3
