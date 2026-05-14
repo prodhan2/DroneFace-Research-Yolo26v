@@ -1,0 +1,87 @@
+═══════════════════════════════════════════════════════════════
+  📚 AI TECHNIQUES ARCHIVE — INDEX
+═══════════════════════════════════════════════════════════════
+
+📁 Location: /home/cse/Music/Sujan Yolo Reseach/Learn/Drone_Face_Research/archive/
+
+📅 Created: May 12, 2026
+🎯 Project: FaceDrone26 Research
+
+═══════════════════════════════════════════════════════════════
+
+📑 FILES:
+
+1. README.md
+   └─ Main index এবং archive এর overview
+
+2. AI_TECHNIQUE_TRAINING_RESUME.md (13 KB)
+   └─ Training resume করার complete technique
+   └─ Problem, Solution, Implementation, Examples
+   └─ বাংলায় লেখা, সহজ বোঝার জন্য
+
+3. QUICK_REFERENCE.md (2 KB)
+   └─ দ্রুত reference এর জন্য commands
+   └─ Emergency fixes
+   └─ Common tasks
+
+═══════════════════════════════════════════════════════════════
+
+🎯 TECHNIQUES COVERED:
+
+✅ Technique #1: Smart Training Resume System
+   - Problem: Training crash/interrupt হলে epoch 1 থেকে শুরু
+   - Solution: Smart checkpoint detection + auto restore
+   - Files: fix_resume.py, train_ablation_v3.ipynb
+   - Status: Tested ✅ Working ✅
+
+═══════════════════════════════════════════════════════════════
+
+📊 STATISTICS:
+
+Total Techniques: 1
+Total Files: 3
+Total Size: ~17 KB
+Language: বাংলা + English (mixed)
+
+═══════════════════════════════════════════════════════════════
+
+🔍 QUICK ACCESS:
+
+Training Resume:
+  → archive/AI_TECHNIQUE_TRAINING_RESUME.md
+
+Quick Commands:
+  → archive/QUICK_REFERENCE.md
+
+Full Index:
+  → archive/README.md
+
+═══════════════════════════════════════════════════════════════
+
+💡 HOW TO USE:
+
+1. নতুন technique শিখলে:
+   - AI_TECHNIQUE_[NAME].md তৈরি করুন
+   - README.md এ index update করুন
+
+2. Technique খুঁজতে:
+   - README.md দেখুন
+   - Topic অনুযায়ী search করুন
+
+3. Quick fix লাগলে:
+   - QUICK_REFERENCE.md দেখুন
+
+═══════════════════════════════════════════════════════════════
+
+🚀 FUTURE ADDITIONS:
+
+- GPU Memory Optimization
+- Data Augmentation Strategies
+- Hyperparameter Tuning
+- Model Ensemble Techniques
+- Transfer Learning Best Practices
+
+═══════════════════════════════════════════════════════════════
+
+Last Updated: May 12, 2026
+Maintained by: Research Team

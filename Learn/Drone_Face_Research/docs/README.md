@@ -1,399 +1,394 @@
-# 🚁 AeriFace-YOLO26 Research Project
-## Overhead Face Detection Using YOLO26 with Super-Resolution Enhancement
+# 📚 FaceDrone26 Documentation
 
-**Researcher:** Sujan  
-**Year:** 2026  
-**Status:** Training Phase  
-**Last Updated:** May 10, 2026
+**Project:** Drone-based Face Detection using YOLO26  
+**Status:** Active Research  
+**Last Updated:** May 13, 2026
 
 ---
 
-## 📚 Documentation Index
-
-### 🚀 Quick Start
-
-| Document | Purpose | When to Read |
-|----------|---------|--------------|
-| **[QUICK_REFERENCE.md](QUICK_REFERENCE.md)** | দ্রুত lookup guide | প্রথমে এটা পড়ুন |
-| **[RESUME_WORKFLOW.md](RESUME_WORKFLOW.md)** | Resume system বিস্তারিত | Computer off হলে |
-| **[COMPLETE_RESEARCH_GUIDE.md](COMPLETE_RESEARCH_GUIDE.md)** | সম্পূর্ণ documentation | সব কিছু জানতে |
-
-### 📖 Research Documentation
-
-| Document | Content |
-|----------|---------|
-| [01_research_overview.md](01_research_overview.md) | Research overview, problem, solution |
-| [ablation_study.md](ablation_study.md) | Ablation study details, experiments |
-| [architecture_diagram.md](architecture_diagram.md) | Model architecture, layer-by-layer |
-
-### 📓 Notebooks
-
-| Notebook | Purpose |
-|----------|---------|
-| [run_ablation.ipynb](run_ablation.ipynb) | **Main training notebook** (6 experiments) |
-| [02_dataset_prep.ipynb](02_dataset_prep.ipynb) | Dataset preparation & merging |
-| [03_model_training.ipynb](03_model_training.ipynb) | Single model training |
-| [04_super_resolution.ipynb](04_super_resolution.ipynb) | SR pipeline |
-| [05_tracking.ipynb](05_tracking.ipynb) | ByteTrack integration |
-| [06_evaluation.ipynb](06_evaluation.ipynb) | Evaluation & metrics |
-
-### ⚙️ Configuration Files
-
-| File | Purpose |
-|------|---------|
-| [config.yaml](config.yaml) | **Master config** — সব setting এখানে |
-| [exp1_vanilla.yaml](exp1_vanilla.yaml) | Experiment 1: Baseline YOLO26 |
-| [exp2_p2head.yaml](exp2_p2head.yaml) | Experiment 2: + P2 Head |
-| [exp3_cbam.yaml](exp3_cbam.yaml) | Experiment 3: + CBAM |
-| [exp4_bifpn.yaml](exp4_bifpn.yaml) | Experiment 4: + BiFPN |
-| [exp5_wiseiou.yaml](exp5_wiseiou.yaml) | Experiment 5: + Wise-IoU |
-| [exp6_facedrone26.yaml](exp6_facedrone26.yaml) | Experiment 6: Full model |
-
----
-
-## 🎯 Research Goal
-
-**Problem:** Drone থেকে তোলা ছবিতে tiny face (4-16px) detect করা যায় না standard YOLO26 দিয়ে।
-
-**Solution:** AeriFace-YOLO26 — একটা novel architecture যেখানে আছে:
-- ✅ P2 Tiny Detection Head (160×160 feature map)
-- ✅ CBAM Attention (overhead angle এ focus)
-- ✅ BiFPN Neck (multi-scale fusion)
-- ✅ Wise-IoU Loss (tiny face এ বেশি weight)
-- ✅ SR-Guided Inference (face region only SR)
-
-**Expected Result:** mAP@50 ~88%+ (baseline ~72%)
-
----
-
-## 🚀 Quick Start Guide
-
-### 1️⃣ First Time Training
-
-```python
-# Open: run_ablation.ipynb
-
-# Run cells in order:
-Cell 0 → GPU fix + batch size setup
-Cell 1 → Config load + experiment list
-Cell 2 → Install ultralytics
-Cell 3 → Define train_experiment() function
-Cell 4 → Start training (6 experiments)
-
-# Wait: ~10-12 hours for completion
-```
-
-### 2️⃣ Resume After Computer Off
-
-```python
-# Same steps — automatic resume!
-
-Kernel → Restart Kernel
-Cell 0 → Run
-Cell 1 → Run
-Cell 2 → Run
-Cell 3 → Run
-Cell 4 → Run  ← Resumes from last epoch
-
-# Output:
-# 🧪 Exp 1: Exp1_Vanilla
-# ⚡ Resuming from epoch 47/100
-# Epoch 48/100 ...
-```
-
-### 3️⃣ Change Dataset
-
-```yaml
-# Edit: config.yaml
-
-ablation:
-  dataset_yaml: "datasets/wider_face.yaml"  # ← Change this line
-  # Options:
-  # - "datasets/wider_face.yaml"        (Phase 1: WIDER_Face)
-  # - "datasets/aeriFace_combined.yaml" (Phase 2: Drone data)
-```
-
-Then restart kernel and run Cell 0-4.
-
----
-
-## 📊 Project Structure
+## 📁 Documentation Structure
 
 ```
-Drone_Face_Research/
+docs/
+├── README.md                    ← You are here
 │
-├── 📚 DOCUMENTATION
-│   ├── README.md                      ← This file (index)
-│   ├── QUICK_REFERENCE.md             ← Quick lookup guide
-│   ├── RESUME_WORKFLOW.md             ← Resume system details
-│   ├── COMPLETE_RESEARCH_GUIDE.md     ← Complete documentation
-│   ├── 01_research_overview.md        ← Research overview
-│   ├── ablation_study.md              ← Ablation study
-│   └── architecture_diagram.md        ← Architecture
+├── results/                     📊 Training Results & Status
+│   ├── FINAL_RESULTS.md        → Complete ablation study results
+│   ├── CURRENT_STATUS.md       → Current training status
+│   └── TRAINING_STATUS.md      → Detailed progress tracking
 │
-├── 📓 NOTEBOOKS
-│   ├── run_ablation.ipynb             ← Main training (6 exp)
-│   ├── 02_dataset_prep.ipynb          ← Dataset prep
-│   ├── 03_model_training.ipynb        ← Single model train
-│   ├── 04_super_resolution.ipynb      ← SR pipeline
-│   ├── 05_tracking.ipynb              ← ByteTrack
-│   └── 06_evaluation.ipynb            ← Evaluation
+├── guides/                      📖 How-to Guides & Fixes
+│   ├── RESUME_GUIDE.md         → Training resume detailed guide
+│   ├── QUICK_FIX.md            → Quick fix reference
+│   └── OOM_FIX_README.md       → GPU memory issues fix
 │
-├── ⚙️ CONFIG FILES
-│   ├── config.yaml                    ← Master config
-│   ├── exp1_vanilla.yaml              ← Exp 1 config
-│   ├── exp2_p2head.yaml               ← Exp 2 config
-│   ├── exp3_cbam.yaml                 ← Exp 3 config
-│   ├── exp4_bifpn.yaml                ← Exp 4 config
-│   ├── exp5_wiseiou.yaml              ← Exp 5 config
-│   └── exp6_facedrone26.yaml          ← Exp 6 config (full)
+├── planning/                    🎯 Research Planning
+│   ├── RESEARCH_OVERVIEW_AND_FUTURE.md  → Complete roadmap
+│   └── ACTION_PLAN.md          → Week-by-week action plan
 │
-├── 📁 DATASETS
-│   ├── WIDER_Face/                    ← Phase 1 (25,759 images)
-│   ├── AreoFace-RU/                   ← Phase 2 (1,601 images)
-│   └── Real_world_test_set/           ← Test (2,135 images)
-│
-└── 📊 RESULTS
-    └── ablation/
-        ├── Exp1_Vanilla/
-        │   ├── weights/
-        │   │   ├── best.pt            ← Best model
-        │   │   └── last.pt            ← Last checkpoint
-        │   ├── results.csv            ← Training metrics
-        │   └── state.json             ← Resume info
-        ├── Exp2_P2Head/
-        ├── Exp3_CBAM/
-        ├── Exp4_BiFPN/
-        ├── Exp5_WiseIoU/
-        └── Exp6_FaceDrone26/          ← Final model
+└── archive/                     🤖 AI Techniques Archive
+    ├── README.md               → Archive index
+    ├── AI_TECHNIQUE_TRAINING_RESUME.md  → Resume technique
+    ├── QUICK_REFERENCE.md      → Quick commands
+    ├── INDEX.txt               → Text-based index
+    └── ARCHIVE_SUMMARY.md      → Archive summary
 ```
 
 ---
 
-## 🧪 Ablation Study — 6 Experiments
+## 🚀 Quick Navigation
 
-| Exp | Model Configuration | Purpose |
-|-----|---------------------|---------|
-| 1 | Vanilla YOLO26 | Baseline (3 detection heads) |
-| 2 | + P2 Head | Tiny face detection (4th head) |
-| 3 | + CBAM | Attention mechanism |
-| 4 | + BiFPN | Multi-scale feature fusion |
-| 5 | + Wise-IoU | Better localization for tiny faces |
-| 6 | **FaceDrone26 (Full)** | **All components + SR** |
+### 📊 Want to see results?
+→ [`results/FINAL_RESULTS.md`](results/FINAL_RESULTS.md)
 
-**Training Plan:**
-```
-Phase 1: WIDER_Face (100 epochs)
-  → Pretrained weights
+### 🔧 Training crashed?
+→ [`guides/QUICK_FIX.md`](guides/QUICK_FIX.md)
 
-Phase 2: AreoFace-RU (50 epochs)
-  → Fine-tuned weights
+### 🎯 What to do next?
+→ [`planning/ACTION_PLAN.md`](planning/ACTION_PLAN.md)
 
-Phase 3: Evaluation
-  → Paper results
-```
+### 🤖 Learn AI techniques?
+→ [`archive/README.md`](archive/README.md)
+
+### 📈 Check current progress?
+→ [`results/CURRENT_STATUS.md`](results/CURRENT_STATUS.md)
 
 ---
 
-## 🔄 Resume System
+## 📊 Results Summary
 
-### How It Works
+### Best Model: **Exp3_CBAM**
+- **Architecture:** YOLO26 + P2 Head + CBAM Attention
+- **mAP@50:** 0.6626 (+20.2% over baseline)
+- **mAP@50-95:** 0.3526 (+28.9% over baseline)
 
-```
-Training শুরু
-    ↓
-প্রতি experiment check:
-    ├─ state.json আছে?
-    │   ├─ status = "done" → ✅ Skip
-    │   └─ status = "incomplete" → ⚡ Resume from last epoch
-    │
-    └─ state.json নেই?
-        └─ 🆕 Fresh start
-```
+### All Experiments:
 
-### Safety Features
+| # | Model | mAP@50 | Status |
+|---|-------|--------|--------|
+| 1 | Vanilla | 0.5514 | ✅ Complete |
+| 2 | + P2 Head | 0.5859 | ✅ Complete |
+| 3 | **+ CBAM** ⭐ | **0.6626** | ✅ Complete |
+| 4 | + BiFPN | 0.6621 | ✅ Complete |
+| 5 | + Wise-IoU | 0.6613 | ✅ Complete |
+| 6 | Full Model | 0.6572* | ⚡ Running |
 
-✅ প্রতি 5 epoch এ checkpoint save  
-✅ state.json auto-update  
-✅ GPU memory error হলে batch size auto-reduce  
-✅ Training crash হলে last.pt থেকে resume  
-✅ Completed experiment skip করে পরেরটা শুরু করে  
-
-**Details:** See [RESUME_WORKFLOW.md](RESUME_WORKFLOW.md)
+*Incomplete (59/100 epochs)
 
 ---
 
-## 📝 Common Tasks
+## 🎯 Quick Start
 
-### Change Dataset
-
-```yaml
-# config.yaml
-ablation:
-  dataset_yaml: "datasets/wider_face.yaml"  # ← Change this
-```
-
-### Change Epochs
-
-```yaml
-# config.yaml
-ablation:
-  epochs: 100  # ← Change this
-```
-
-### Change Batch Size
-
-```python
-# run_ablation.ipynb → Cell 0
-SAFE_BATCH = 16  # ← Change this (8 if GPU memory low)
-```
-
-### Skip Experiment
-
-```yaml
-# config.yaml
-ablation:
-  run:
-    exp1_vanilla:     true
-    exp2_p2head:      false  # ← Skip this
-    exp3_cbam:        true
-```
-
-**Details:** See [QUICK_REFERENCE.md](QUICK_REFERENCE.md)
-
----
-
-## 🛠️ Troubleshooting
-
-### ❌ GPU Error: CUDNN_STATUS_NOT_INITIALIZED
-
-```python
-# run_ablation.ipynb → Cell 0
-import torch
-torch.cuda.empty_cache()
-torch.backends.cudnn.benchmark = False
-```
-
-### ❌ Out of Memory
-
-```python
-# run_ablation.ipynb → Cell 0
-SAFE_BATCH = 8  # Reduce from 16 to 8
-```
-
-### ❌ Training Stuck
-
-```
-Kernel → Restart Kernel
-Cell 0-3 → Run
-Cell 4 → Run (auto-resume)
-```
-
-### ❌ "Run All" ভুলে Click করেছি
-
-```
-Kernel → Restart Kernel
-Cell 0, 1, 2, 3 manually run
-Cell 4 run
-✅ Resume হবে
-```
-
-**Details:** See [COMPLETE_RESEARCH_GUIDE.md](COMPLETE_RESEARCH_GUIDE.md) → Section 9
-
----
-
-## 📊 Training Monitoring
-
+### If Training Crashes:
 ```bash
-# Check experiment status
-ls results/ablation/*/state.json
+# Step 1: Fix
+python3 fix_all_experiments.py
 
-# GPU usage
-nvidia-smi
+# Step 2: Resume
+# Kernel → Restart → Run All
+```
 
-# Training log
-tail -f results/ablation/Exp1_Vanilla/train.log
+### Check Status:
+```bash
+# Current progress
+cat docs/results/CURRENT_STATUS.md
 
-# Disk space
-df -h
+# Detailed results
+cat docs/results/FINAL_RESULTS.md
+```
+
+### Next Steps:
+```bash
+# See action plan
+cat docs/planning/ACTION_PLAN.md
+
+# See full roadmap
+cat docs/planning/RESEARCH_OVERVIEW_AND_FUTURE.md
 ```
 
 ---
 
-## 📈 Expected Results
+## 📖 Documentation by Topic
 
-### Baseline vs Proposed
+### 🔬 Research & Results
 
-| Method | mAP@50 | mAP@50-95 | Tiny Face | FPS |
-|--------|--------|-----------|-----------|-----|
-| YOLO26 (baseline) | ~72% | ~45% | ❌ | ~100 |
-| **AeriFace-YOLO26** | **~88%+** | **~65%+** | **✅** | **~90** |
+#### [FINAL_RESULTS.md](results/FINAL_RESULTS.md)
+- Complete ablation study results
+- Performance analysis
+- Component impact analysis
+- Best model recommendation
+- **Read this for:** Paper writing, results comparison
 
-### Ablation Study Results
+#### [CURRENT_STATUS.md](results/CURRENT_STATUS.md)
+- Current training status
+- What happened (crash/fix)
+- Next immediate steps
+- **Read this for:** Quick status check
 
-Training শেষে এই table পূরণ করুন:
-
-| Exp | Model | mAP@50 | Tiny Face |
-|-----|-------|--------|-----------|
-| 1 | Vanilla | — | ❌ |
-| 2 | + P2 | — | ⚠️ |
-| 3 | + CBAM | — | ⚠️ |
-| 4 | + BiFPN | — | ✅ |
-| 5 | + Wise-IoU | — | ✅ |
-| 6 | **Full** | **—** | **✅** |
-
----
-
-## 🎓 Research Contributions
-
-1. ✅ **First YOLO26-based drone face detection**
-2. ✅ **Novel P2 tiny head architecture**
-3. ✅ **SR-Guided Inference (SRGI) pipeline**
-4. ✅ **Comprehensive ablation study**
-5. ✅ **Benchmark on AreoFace-RU dataset**
-
-**Target Publication:** IEEE TGRS / CVPR Workshop / Sensors (MDPI)
+#### [TRAINING_STATUS.md](results/TRAINING_STATUS.md)
+- Detailed progress tracking
+- All experiments status
+- File structure
+- Technical details
+- **Read this for:** Detailed monitoring
 
 ---
 
-## 📞 Quick Links
+### 📖 Guides & Troubleshooting
 
-- **Quick Start:** [QUICK_REFERENCE.md](QUICK_REFERENCE.md)
-- **Resume Guide:** [RESUME_WORKFLOW.md](RESUME_WORKFLOW.md)
-- **Full Documentation:** [COMPLETE_RESEARCH_GUIDE.md](COMPLETE_RESEARCH_GUIDE.md)
-- **Research Overview:** [01_research_overview.md](01_research_overview.md)
-- **Ablation Study:** [ablation_study.md](ablation_study.md)
-- **Architecture:** [architecture_diagram.md](architecture_diagram.md)
+#### [RESUME_GUIDE.md](guides/RESUME_GUIDE.md)
+- Why training restarts from epoch 1
+- How to fix resume issues
+- Detailed explanation
+- Prevention tips
+- **Read this for:** Understanding resume system
 
----
+#### [QUICK_FIX.md](guides/QUICK_FIX.md)
+- Quick fix commands
+- Emergency procedures
+- Status check commands
+- **Read this for:** Fast problem solving
 
-## 🎯 Next Steps
-
-1. ✅ Read [QUICK_REFERENCE.md](QUICK_REFERENCE.md)
-2. ✅ Open `run_ablation.ipynb`
-3. ✅ Run Cell 0-3 (setup)
-4. ✅ Run Cell 4 (training)
-5. ⏳ Wait ~10-12 hours
-6. 📊 Collect results
-7. 📝 Write paper
-
----
-
-## 📧 Contact
-
-**Researcher:** Sujan  
-**Institution:** [Your Institution]  
-**Email:** [Your Email]  
-**GitHub:** [Your GitHub]
+#### [OOM_FIX_README.md](guides/OOM_FIX_README.md)
+- GPU out of memory fixes
+- Batch size adjustment
+- Memory optimization
+- **Read this for:** GPU memory issues
 
 ---
 
-## 📜 License
+### 🎯 Planning & Future Work
 
-© 2026 Sujan — AeriFace-YOLO26 Research Project
+#### [RESEARCH_OVERVIEW_AND_FUTURE.md](planning/RESEARCH_OVERVIEW_AND_FUTURE.md)
+- Complete research overview
+- Current findings
+- Future improvements (Phase 1-4)
+- Expected performance roadmap
+- Learning resources
+- **Read this for:** Long-term planning
+
+#### [ACTION_PLAN.md](planning/ACTION_PLAN.md)
+- Week-by-week tasks
+- Detailed implementation steps
+- Priority ranking
+- Budget planning
+- Success criteria
+- **Read this for:** Immediate next steps
 
 ---
 
-**🎉 Good luck with your research!**
+### 🤖 AI Techniques Archive
 
-*For detailed instructions, start with [QUICK_REFERENCE.md](QUICK_REFERENCE.md)*
+#### [AI_TECHNIQUE_TRAINING_RESUME.md](archive/AI_TECHNIQUE_TRAINING_RESUME.md)
+- Smart training resume system
+- Problem → Solution → Implementation
+- Complete technique documentation
+- বাংলায় লেখা
+- **Read this for:** Learning the technique
+
+#### [QUICK_REFERENCE.md](archive/QUICK_REFERENCE.md)
+- Quick commands
+- Emergency fixes
+- Common tasks
+- **Read this for:** Fast reference
+
+---
+
+## 🔍 Find What You Need
+
+### By Situation:
+
+| Situation | Document |
+|-----------|----------|
+| 🔥 Training crashed! | [`guides/QUICK_FIX.md`](guides/QUICK_FIX.md) |
+| 📊 Need results for paper | [`results/FINAL_RESULTS.md`](results/FINAL_RESULTS.md) |
+| 🎯 What to do next? | [`planning/ACTION_PLAN.md`](planning/ACTION_PLAN.md) |
+| 🤔 How to improve? | [`planning/RESEARCH_OVERVIEW_AND_FUTURE.md`](planning/RESEARCH_OVERVIEW_AND_FUTURE.md) |
+| 💾 GPU out of memory | [`guides/OOM_FIX_README.md`](guides/OOM_FIX_README.md) |
+| 🔄 Resume not working | [`guides/RESUME_GUIDE.md`](guides/RESUME_GUIDE.md) |
+| 📈 Check progress | [`results/CURRENT_STATUS.md`](results/CURRENT_STATUS.md) |
+| 🎓 Learn techniques | [`archive/README.md`](archive/README.md) |
+
+### By Goal:
+
+| Goal | Document |
+|------|----------|
+| Write paper | [`results/FINAL_RESULTS.md`](results/FINAL_RESULTS.md) |
+| Improve model | [`planning/RESEARCH_OVERVIEW_AND_FUTURE.md`](planning/RESEARCH_OVERVIEW_AND_FUTURE.md) |
+| Fix problems | [`guides/`](guides/) |
+| Plan work | [`planning/ACTION_PLAN.md`](planning/ACTION_PLAN.md) |
+| Learn AI | [`archive/`](archive/) |
+
+---
+
+## 📝 File Descriptions
+
+### Results (docs/results/)
+
+**FINAL_RESULTS.md** (5.7 KB)
+- Ablation study complete results
+- Performance comparison
+- Best model analysis
+- Recommendations
+
+**CURRENT_STATUS.md** (4.2 KB)
+- Latest training status
+- Recent fixes applied
+- Immediate next steps
+
+**TRAINING_STATUS.md** (5.7 KB)
+- Detailed progress tracking
+- File structure
+- Technical details
+
+### Guides (docs/guides/)
+
+**RESUME_GUIDE.md** (5.0 KB)
+- Training resume detailed guide
+- Problem explanation
+- Solution steps
+- Prevention tips
+
+**QUICK_FIX.md** (1.6 KB)
+- Quick fix reference
+- Emergency commands
+- Fast solutions
+
+**OOM_FIX_README.md** (2.5 KB)
+- GPU memory fixes
+- Batch size tuning
+- Optimization tips
+
+### Planning (docs/planning/)
+
+**RESEARCH_OVERVIEW_AND_FUTURE.md** (18 KB)
+- Complete research roadmap
+- Phase 1-4 improvements
+- Expected results
+- Learning resources
+
+**ACTION_PLAN.md** (12 KB)
+- Week-by-week tasks
+- Detailed steps
+- Priority ranking
+- Budget planning
+
+### Archive (docs/archive/)
+
+**AI_TECHNIQUE_TRAINING_RESUME.md** (13 KB)
+- Smart resume technique
+- Complete documentation
+- বাংলায় লেখা
+
+**README.md** (2.9 KB)
+- Archive index
+- Technique list
+
+**QUICK_REFERENCE.md** (2 KB)
+- Quick commands
+- Emergency fixes
+
+---
+
+## 🎯 Recommended Reading Order
+
+### For New Users:
+1. [`README.md`](README.md) ← Start here
+2. [`results/FINAL_RESULTS.md`](results/FINAL_RESULTS.md)
+3. [`planning/ACTION_PLAN.md`](planning/ACTION_PLAN.md)
+
+### For Troubleshooting:
+1. [`guides/QUICK_FIX.md`](guides/QUICK_FIX.md)
+2. [`guides/RESUME_GUIDE.md`](guides/RESUME_GUIDE.md)
+3. [`archive/QUICK_REFERENCE.md`](archive/QUICK_REFERENCE.md)
+
+### For Research Planning:
+1. [`results/FINAL_RESULTS.md`](results/FINAL_RESULTS.md)
+2. [`planning/RESEARCH_OVERVIEW_AND_FUTURE.md`](planning/RESEARCH_OVERVIEW_AND_FUTURE.md)
+3. [`planning/ACTION_PLAN.md`](planning/ACTION_PLAN.md)
+
+### For Learning:
+1. [`archive/README.md`](archive/README.md)
+2. [`archive/AI_TECHNIQUE_TRAINING_RESUME.md`](archive/AI_TECHNIQUE_TRAINING_RESUME.md)
+3. [`guides/RESUME_GUIDE.md`](guides/RESUME_GUIDE.md)
+
+---
+
+## 📊 Statistics
+
+- **Total Documents:** 12 files
+- **Total Size:** ~77 KB
+- **Languages:** বাংলা + English
+- **Topics Covered:** Results, Guides, Planning, Techniques
+- **Last Updated:** May 13, 2026
+
+---
+
+## 🔗 External Links
+
+### Project Files:
+- Training notebooks: `../train_ablation_*.ipynb`
+- Fix scripts: `../fix_*.py`
+- Experiments: `../experiments/`
+- Results: `../runs/detect/results/ablation/`
+
+### Resources:
+- Ultralytics YOLO: https://docs.ultralytics.com
+- PyTorch: https://pytorch.org
+- Papers with Code: https://paperswithcode.com
+
+---
+
+## 💡 Tips
+
+### Quick Commands:
+```bash
+# Check all docs
+ls -lh docs/*/
+
+# Search in docs
+grep -r "keyword" docs/
+
+# View specific doc
+cat docs/results/FINAL_RESULTS.md
+```
+
+### Navigation:
+```bash
+# Go to docs
+cd docs/
+
+# List by category
+ls results/
+ls guides/
+ls planning/
+ls archive/
+```
+
+---
+
+## 🆘 Need Help?
+
+### Common Questions:
+
+**Q: Training crashed, what to do?**  
+A: See [`guides/QUICK_FIX.md`](guides/QUICK_FIX.md)
+
+**Q: How to improve results?**  
+A: See [`planning/RESEARCH_OVERVIEW_AND_FUTURE.md`](planning/RESEARCH_OVERVIEW_AND_FUTURE.md)
+
+**Q: What are the current results?**  
+A: See [`results/FINAL_RESULTS.md`](results/FINAL_RESULTS.md)
+
+**Q: What should I do next?**  
+A: See [`planning/ACTION_PLAN.md`](planning/ACTION_PLAN.md)
+
+---
+
+**Happy Researching! 🚀**
+
+---
+
+**Maintained by:** Research Team  
+**Project:** FaceDrone26  
+**Status:** Active Development
