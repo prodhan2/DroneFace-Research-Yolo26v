@@ -1,171 +1,171 @@
-# 🚁 DroneFace Detection Research - YOLOv26
+# 🚁 ড্রোন ফেস ডিটেকশন রিসার্চ - YOLOv26
 
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-red.svg)](https://pytorch.org/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-> Advanced face detection and tracking system for drone imagery using state-of-the-art YOLOv26 architecture
+> ড্রোন থেকে তোলা ছবিতে মুখ শনাক্তকরণ এবং ট্র্যাকিং এর জন্য অত্যাধুনিক YOLOv26 আর্কিটেকচার ব্যবহার করে তৈরি উন্নত সিস্টেম
 
-## 📋 Overview
+## 📋 সংক্ষিপ্ত বিবরণ
 
-This research project focuses on developing and optimizing face detection algorithms specifically designed for drone-captured imagery. The system leverages YOLOv26's advanced architecture to achieve high accuracy in challenging aerial surveillance scenarios.
+এই গবেষণা প্রকল্পটি বিশেষভাবে ড্রোন থেকে ধারণকৃত ছবির জন্য ডিজাইন করা মুখ শনাক্তকরণ অ্যালগরিদম উন্নয়ন এবং অপটিমাইজেশনের উপর কেন্দ্রীভূত। সিস্টেমটি YOLOv26 এর উন্নত আর্কিটেকচার ব্যবহার করে চ্যালেঞ্জিং আকাশ থেকে নজরদারি পরিস্থিতিতে উচ্চ নির্ভুলতা অর্জন করে।
 
-### Key Features
+### মূল বৈশিষ্ট্যসমূহ
 
-- 🎯 **High-Precision Detection**: Optimized YOLOv26 model for aerial face detection
-- 🔄 **Real-time Tracking**: Multi-object tracking capabilities for drone footage
-- 📊 **Comprehensive Evaluation**: Extensive testing on multiple drone datasets
-- 🚀 **Performance Optimized**: Efficient inference for edge deployment
-- 📈 **Super Resolution**: Enhanced image quality for better detection
+- 🎯 **উচ্চ-নির্ভুল শনাক্তকরণ**: আকাশ থেকে মুখ শনাক্তকরণের জন্য অপটিমাইজড YOLOv26 মডেল
+- 🔄 **রিয়েল-টাইম ট্র্যাকিং**: ড্রোন ফুটেজের জন্য মাল্টি-অবজেক্ট ট্র্যাকিং সক্ষমতা
+- 📊 **ব্যাপক মূল্যায়ন**: একাধিক ড্রোন ডেটাসেটে বিস্তৃত পরীক্ষা
+- 🚀 **পারফরম্যান্স অপটিমাইজড**: এজ ডিপ্লয়মেন্টের জন্য দক্ষ ইনফারেন্স
+- 📈 **সুপার রেজোলিউশন**: উন্নত শনাক্তকরণের জন্য ছবির মান বৃদ্ধি
 
-## 🏗️ Project Structure
+## 🏗️ প্রজেক্ট স্ট্রাকচার
 
 ```
 DroneFace-Research-Yolo26v/
-├── Learn/Drone_Face_Research/     # Main research implementation
-│   ├── 02_dataset_prep.ipynb      # Dataset preparation pipeline
-│   ├── 03_model_training.ipynb    # Model training workflows
-│   ├── 04_super_resolution.ipynb  # Image enhancement techniques
-│   ├── 05_tracking.ipynb          # Object tracking implementation
-│   ├── 06_evaluation.ipynb        # Performance evaluation
-│   ├── datasets/                  # Training and testing datasets
-│   ├── docs/                      # Documentation and guides
-│   └── future_improvements/       # Planned enhancements
-├── paper/                         # Research paper and figures
-└── README.md                      # This file
+├── Learn/Drone_Face_Research/     # মূল গবেষণা বাস্তবায়ন
+│   ├── 02_dataset_prep.ipynb      # ডেটাসেট প্রস্তুতি পাইপলাইন
+│   ├── 03_model_training.ipynb    # মডেল ট্রেনিং ওয়ার্কফ্লো
+│   ├── 04_super_resolution.ipynb  # ছবি উন্নতকরণ কৌশল
+│   ├── 05_tracking.ipynb          # অবজেক্ট ট্র্যাকিং বাস্তবায়ন
+│   ├── 06_evaluation.ipynb        # পারফরম্যান্স মূল্যায়ন
+│   ├── datasets/                  # ট্রেনিং এবং টেস্টিং ডেটাসেট
+│   ├── docs/                      # ডকুমেন্টেশন এবং গাইড
+│   └── future_improvements/       # পরিকল্পিত উন্নতি
+├── paper/                         # গবেষণা পত্র এবং চিত্র
+└── README.md                      # এই ফাইল
 ```
 
-## 🚀 Getting Started
+## 🚀 শুরু করা যাক
 
-### Prerequisites
+### প্রয়োজনীয় সফটওয়্যার
 
 ```bash
 Python 3.8+
 PyTorch 2.0+
-CUDA 11.8+ (for GPU acceleration)
+CUDA 11.8+ (GPU acceleration এর জন্য)
 ```
 
-### Installation
+### ইনস্টলেশন
 
-1. **Clone the repository**
+১. **রিপোজিটরি ক্লোন করুন**
 ```bash
 git clone https://github.com/prodhan2/DroneFace-Research-Yolo26v.git
 cd DroneFace-Research-Yolo26v
 ```
 
-2. **Create virtual environment**
+২. **ভার্চুয়াল এনভায়রনমেন্ট তৈরি করুন**
 ```bash
 python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+source .venv/bin/activate  # Windows এ: .venv\Scripts\activate
 ```
 
-3. **Install dependencies**
+৩. **ডিপেন্ডেন্সি ইনস্টল করুন**
 ```bash
 pip install -r requirements.txt
 ```
 
-### Quick Start
+### দ্রুত শুরু
 
 ```bash
-# Navigate to research directory
+# গবেষণা ডিরেক্টরিতে যান
 cd Learn/Drone_Face_Research
 
-# Run training
+# ট্রেনিং চালান
 python train_yolo26_combined.py --config config.yaml
 
-# Check training status
+# ট্রেনিং স্ট্যাটাস চেক করুন
 python check_training_status.py
 ```
 
-## 📊 Datasets
+## 📊 ডেটাসেট
 
-This project utilizes multiple drone-based face detection datasets:
+এই প্রজেক্টে একাধিক ড্রোন-ভিত্তিক মুখ শনাক্তকরণ ডেটাসেট ব্যবহার করা হয়েছে:
 
-- **AreoFace-RU**: Aerial face detection dataset
-- **VisDrone**: Large-scale drone imagery dataset
-- **WIDER Face**: General face detection benchmark
-- **Real-world Test Set**: Custom collected drone footage
+- **AreoFace-RU**: আকাশ থেকে মুখ শনাক্তকরণ ডেটাসেট
+- **VisDrone**: বৃহৎ আকারের ড্রোন ইমেজারি ডেটাসেট
+- **WIDER Face**: সাধারণ মুখ শনাক্তকরণ বেঞ্চমার্ক
+- **Real-world Test Set**: কাস্টম সংগৃহীত ড্রোন ফুটেজ
 
-## 🎯 Model Performance
+## 🎯 মডেল পারফরম্যান্স
 
-| Model | Dataset | mAP@0.5 | FPS |
+| মডেল | ডেটাসেট | mAP@0.5 | FPS |
 |-------|---------|---------|-----|
 | YOLOv26-Base | AreoFace | TBD | TBD |
 | YOLOv26-Fine-tuned | Combined | TBD | TBD |
 
-*Results will be updated as training completes*
+*ট্রেনিং সম্পূর্ণ হলে ফলাফল আপডেট করা হবে*
 
-## 📖 Documentation
+## 📖 ডকুমেন্টেশন
 
-Detailed documentation is available in the `Learn/Drone_Face_Research/docs/` directory:
+বিস্তারিত ডকুমেন্টেশন `Learn/Drone_Face_Research/docs/` ডিরেক্টরিতে পাওয়া যাবে:
 
-- [Training Guide](Learn/Drone_Face_Research/START_FINE_TUNING.md)
-- [Quick Start](Learn/Drone_Face_Research/QUICK_START_FINE_TUNING.md)
-- [Results Analysis](Learn/Drone_Face_Research/FINAL_RESULTS_ANALYSIS.md)
-- [Next Steps](Learn/Drone_Face_Research/NEXT_STEPS_ROADMAP.md)
+- [ট্রেনিং গাইড](Learn/Drone_Face_Research/START_FINE_TUNING.md)
+- [দ্রুত শুরু](Learn/Drone_Face_Research/QUICK_START_FINE_TUNING.md)
+- [ফলাফল বিশ্লেষণ](Learn/Drone_Face_Research/FINAL_RESULTS_ANALYSIS.md)
+- [পরবর্তী পদক্ষেপ](Learn/Drone_Face_Research/NEXT_STEPS_ROADMAP.md)
 
-## 🔬 Research Paper
+## 🔬 গবেষণা পত্র
 
-The research paper and related materials are available in the `paper/` directory, including:
+গবেষণা পত্র এবং সংশ্লিষ্ট উপকরণ `paper/` ডিরেক্টরিতে পাওয়া যাবে, যার মধ্যে রয়েছে:
 
-- Full paper manuscript
-- Experimental results
-- Architecture diagrams
-- Performance visualizations
+- সম্পূর্ণ পেপার পাণ্ডুলিপি
+- পরীক্ষামূলক ফলাফল
+- আর্কিটেকচার ডায়াগ্রাম
+- পারফরম্যান্স ভিজুয়ালাইজেশন
 
-## 🛠️ Development
+## 🛠️ ডেভেলপমেন্ট
 
-### Training Custom Models
+### কাস্টম মডেল ট্রেনিং
 
 ```bash
-# Prepare your dataset
+# আপনার ডেটাসেট প্রস্তুত করুন
 python combine_datasets.py
 
-# Create train/val split
+# ট্রেন/ভ্যাল স্প্লিট তৈরি করুন
 python create_train_split.py
 
-# Start training
+# ট্রেনিং শুরু করুন
 python train_yolo26_combined.py
 ```
 
-### Evaluation
+### মূল্যায়ন
 
 ```bash
-# Run evaluation on test set
+# টেস্ট সেটে মূল্যায়ন চালান
 jupyter notebook 06_evaluation.ipynb
 ```
 
-## 📈 Future Improvements
+## 📈 ভবিষ্যত উন্নতি
 
-See [NEXT_STEPS_ROADMAP.md](Learn/Drone_Face_Research/NEXT_STEPS_ROADMAP.md) for planned enhancements and research directions.
+পরিকল্পিত উন্নতি এবং গবেষণা দিকনির্দেশনার জন্য [NEXT_STEPS_ROADMAP.md](Learn/Drone_Face_Research/NEXT_STEPS_ROADMAP.md) দেখুন।
 
-## 🤝 Contributing
+## 🤝 অবদান
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+অবদান স্বাগত! অনুগ্রহ করে একটি Pull Request জমা দিতে দ্বিধা করবেন না।
 
-## 📝 License
+## 📝 লাইসেন্স
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+এই প্রজেক্টটি MIT লাইসেন্সের অধীনে লাইসেন্সপ্রাপ্ত - বিস্তারিত জানতে [LICENSE](LICENSE) ফাইল দেখুন।
 
-## 👤 Author
+## 👤 লেখক
 
-**Sujan Prodhan**
-- Email: prodhan238@gmail.com
+**prodhan2**
+- ইমেইল: ru.cse29@gmail.com
 - GitHub: [@prodhan2](https://github.com/prodhan2)
 
-## 🙏 Acknowledgments
+## 🙏 কৃতজ্ঞতা স্বীকার
 
-- YOLOv26 architecture and pretrained models
-- AreoFace-RU dataset contributors
-- VisDrone dataset team
-- Open-source computer vision community
+- YOLOv26 আর্কিটেকচার এবং প্রি-ট্রেইনড মডেল
+- AreoFace-RU ডেটাসেট অবদানকারী
+- VisDrone ডেটাসেট টিম
+- ওপেন-সোর্স কম্পিউটার ভিশন কমিউনিটি
 
-## 📧 Contact
+## 📧 যোগাযোগ
 
-For questions or collaboration opportunities, please reach out via:
-- Email: prodhan238@gmail.com
-- GitHub Issues: [Create an issue](https://github.com/prodhan2/DroneFace-Research-Yolo26v/issues)
+প্রশ্ন বা সহযোগিতার সুযোগের জন্য, অনুগ্রহ করে যোগাযোগ করুন:
+- ইমেইল: ru.cse29@gmail.com
+- GitHub Issues: [একটি ইস্যু তৈরি করুন](https://github.com/prodhan2/DroneFace-Research-Yolo26v/issues)
 
 ---
 
-⭐ If you find this research useful, please consider giving it a star!
+⭐ এই গবেষণা যদি আপনার কাজে লাগে, তাহলে অনুগ্রহ করে একটি স্টার দিন!
