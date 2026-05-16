@@ -1,8 +1,8 @@
-path: /home/cse/Documents/SUJAN_THESIS/all_datasets/Real_world_test_set
+path: /home/cse/Music/Sujan Yolo Reseach/Learn/Drone_Face_Research/datasets/Real_world_test_set
 
-train: ./train/images
-val: ./valid/images
-test: ./test/images
+train: valid/images
+val: test/images
+test: test/images
 
 nc: 1
 names: ['face']

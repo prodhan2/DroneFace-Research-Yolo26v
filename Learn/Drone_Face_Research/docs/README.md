@@ -19,6 +19,8 @@ docs/
 │
 ├── guides/                      📖 How-to Guides & Fixes
 │   ├── RESUME_GUIDE.md         → Training resume detailed guide
+│   ├── FINE_TUNING_GUIDE.md    → Fine-tuning on Real-world dataset
+│   ├── FINE_TUNING_ERROR_FIX.md → Fix fine-tuning errors
 │   ├── QUICK_FIX.md            → Quick fix reference
 │   └── OOM_FIX_README.md       → GPU memory issues fix
 │
@@ -43,6 +45,9 @@ docs/
 
 ### 🔧 Training crashed?
 → [`guides/QUICK_FIX.md`](guides/QUICK_FIX.md)
+
+### 🎯 Fine-tuning error?
+→ [`guides/FINE_TUNING_ERROR_FIX.md`](guides/FINE_TUNING_ERROR_FIX.md)
 
 ### 🎯 What to do next?
 → [`planning/ACTION_PLAN.md`](planning/ACTION_PLAN.md)

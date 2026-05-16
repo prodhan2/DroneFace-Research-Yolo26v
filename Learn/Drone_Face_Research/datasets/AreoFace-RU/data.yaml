@@ -1,4 +1,4 @@
-path: /home/cse/Documents/SUJAN_THESIS/all_datasets/AreoFace-RU
+path: /home/cse/Music/Sujan Yolo Reseach/Learn/Drone_Face_Research/datasets/AreoFace-RU
 
 train: ./train/images
 val: ./valid/images
